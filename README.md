@@ -28,9 +28,12 @@ tests/
 
 ## Getting started
 
+> **Requires Python 3.11+.** On this demo machine the default `python3` is 3.9,
+> so use the Homebrew `python3.12` explicitly when creating the environment.
+
 ```bash
-# 1. Create and activate a virtual environment
-python3 -m venv .venv
+# 1. Create and activate a virtual environment (Python 3.11+)
+python3.12 -m venv .venv      # if your default python3 is already 3.11+, `python3 -m venv .venv` is fine
 source .venv/bin/activate
 
 # 2. Install dependencies
