@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TaskFlow</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="app-header__inner">
+        <div>
+          <h1 class="app-title">TaskFlow</h1>
+          <p class="app-subtitle">A small task manager</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card" aria-labelledby="new-task-heading">
+        <h2 id="new-task-heading">Add a task</h2>
+        <form id="task-form" class="task-form" autocomplete="off">
+          <div class="field">
+            <label for="task-title">Title</label>
+            <input
+              id="task-title"
+              name="title"
+              type="text"
+              required
+              maxlength="200"
+              placeholder="What needs doing?"
+            />
+          </div>
+          <div class="field">
+            <label for="task-description">Description</label>
+            <input
+              id="task-description"
+              name="description"
+              type="text"
+              maxlength="2000"
+              placeholder="Optional details"
+            />
+          </div>
+          <div class="field field--narrow">
+            <label for="task-priority">Priority</label>
+            <select id="task-priority" name="priority">
+              <option value="1">Low</option>
+              <option value="2" selected>Medium</option>
+              <option value="3">High</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn--primary">Add task</button>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="task-list-heading">
+        <h2 id="task-list-heading">Tasks</h2>
+        <ul id="task-list" class="task-list"></ul>
+        <p id="empty-state" class="empty-state" hidden>
+          No tasks yet. Add one above.
+        </p>
+      </section>
+    </main>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

@@ -17,14 +17,22 @@ taskflow/
   models.py       # Pydantic models: Task, TaskCreate, Status, Priority
   repository.py   # InMemoryTaskRepository (CRUD)
   service.py      # TaskService: business logic
-  api.py          # FastAPI HTTP API
+  api.py          # FastAPI HTTP API + serves the web UI
   cli.py          # tiny command-line interface
+  static/         # web UI: index.html, style.css, app.js (vanilla JS)
 tests/
   test_repository.py
   test_service.py
 .github/
   copilot-instructions.md   # team coding standards Copilot follows
 ```
+
+## Architecture
+
+Two entry points — the HTTP API and the CLI — share a single `TaskService`,
+which delegates persistence to a repository, and every layer speaks in typed
+Pydantic models. See **[ARCHITECTURE.md](ARCHITECTURE.md)** for the full diagram,
+the layer breakdown, and how a request flows through the stack.
 
 ## Getting started
 
@@ -42,10 +50,17 @@ pip install -r requirements.txt
 # 3. Run the tests (should be green)
 pytest
 
-# 4. Run the API
+# 4. Run the API and web UI
 uvicorn taskflow.api:app --reload
-# then open http://127.0.0.1:8000/docs
+# then open http://127.0.0.1:8000/ for the web UI (or /docs for the API)
 ```
+
+## The web UI
+
+With the server running, open <http://127.0.0.1:8000/> for the TaskFlow web UI: a
+small single page (plain HTML, CSS, and vanilla JavaScript in `taskflow/static/`)
+that talks to the JSON API with `fetch`. Add tasks, mark them done, and delete
+them — all from the browser.
 
 ## The API
 
