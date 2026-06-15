@@ -1,13 +1,13 @@
 # TaskFlow
 
-A small task-manager service used to demonstrate **GitHub Copilot** in VS Code.
+A small task-manager service.
 
 TaskFlow is intentionally simple: it has clean, documented code to explore,
 a few deliberate gaps to fill, and room to add a feature live. It is the
 sample project for the *GitHub Copilot 101* session.
 
-> **Presenter?** The full run-of-show is in [DEMO_SCRIPT.md](DEMO_SCRIPT.md)
-> and a prompt-writing reference is in
+> **New here?** Follow [GETTING_STARTED.md](GETTING_STARTED.md) to clone, set up,
+> and run TaskFlow so you can code along. A prompt-writing reference is in
 > [docs/PROMPT_CRAFTING_CHEATSHEET.md](docs/PROMPT_CRAFTING_CHEATSHEET.md).
 
 ## What's inside
@@ -31,8 +31,7 @@ tests/
 
 Two entry points — the HTTP API and the CLI — share a single `TaskService`,
 which delegates persistence to a repository, and every layer speaks in typed
-Pydantic models. See **[ARCHITECTURE.md](ARCHITECTURE.md)** for the full diagram,
-the layer breakdown, and how a request flows through the stack.
+Pydantic models.
 
 ## Getting started
 
