@@ -13,3 +13,6 @@ env/
 # Editor / OS
 .DS_Store
 *.log
+
+# Slide decks (kept local; exceeds GitHub's 100 MB file limit)
+*.pptx
