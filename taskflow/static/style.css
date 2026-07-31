@@ -35,6 +35,35 @@
   --shadow: 0 1px 2px rgba(16, 24, 40, 0.08), 0 1px 3px rgba(16, 24, 40, 0.1);
 }
 
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces and text (dark theme) */
+  --color-bg: #0f1419;
+  --color-surface: #1a2027;
+  --color-text: #e6e9ee;
+  --color-text-muted: #9aa4b2;
+  --color-border: #2c333d;
+
+  /* Brand and intent */
+  --color-accent: #4f86f7;
+  --color-accent-hover: #6b9bff;
+  --color-on-accent: #0f1419;
+  --color-danger: #f87171;
+
+  /* Status accents */
+  --color-status-todo: #9aa4b2;
+  --color-status-in-progress: #fbbf24;
+  --color-status-done: #34d399;
+
+  /* Priority accents */
+  --color-priority-low: #9aa4b2;
+  --color-priority-medium: #6b9bff;
+  --color-priority-high: #f87171;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
 *,
 *::before,
 *::after {
@@ -74,6 +103,12 @@ body {
   margin: var(--space-1) 0 0;
   color: var(--color-text-muted);
   font-size: 0.9rem;
+}
+
+.theme-toggle {
+  font-size: 1.1rem;
+  line-height: 1;
+  padding: var(--space-2) var(--space-3);
 }
 
 .container {

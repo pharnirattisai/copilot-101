@@ -1,6 +1,7 @@
 // TaskFlow web UI: talks to the JSON API with fetch and renders the task list.
 
 const API_BASE = "/tasks";
+const THEME_STORAGE_KEY = "taskflow-theme";
 
 const PRIORITY_LABELS = { 1: "Low", 2: "Medium", 3: "High" };
 const STATUS_LABELS = {
@@ -15,6 +16,39 @@ const descriptionInput = document.getElementById("task-description");
 const priorityInput = document.getElementById("task-priority");
 const list = document.getElementById("task-list");
 const emptyState = document.getElementById("empty-state");
+const themeToggle = document.getElementById("theme-toggle");
+
+// Resolve the initial theme: a saved choice if present, else the OS preference.
+function getInitialTheme() {
+  const saved = localStorage.getItem(THEME_STORAGE_KEY);
+  if (saved === "light" || saved === "dark") {
+    return saved;
+  }
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  return prefersDark ? "dark" : "light";
+}
+
+// Apply a theme to the document and update the toggle's accessible state.
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const isDark = theme === "dark";
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  themeToggle.setAttribute(
+    "aria-label",
+    isDark ? "Switch to light theme" : "Switch to dark theme"
+  );
+  themeToggle.querySelector(".theme-toggle__icon").textContent = isDark
+    ? "☀️"
+    : "🌙";
+}
+
+// Flip between light and dark and remember the choice.
+function toggleTheme() {
+  const next =
+    document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  localStorage.setItem(THEME_STORAGE_KEY, next);
+  applyTheme(next);
+}
 
 // Fetch every task from the API and render the list.
 async function loadTasks() {
@@ -135,5 +169,7 @@ async function deleteTask(taskId) {
   await loadTasks();
 }
 
+applyTheme(getInitialTheme());
+themeToggle.addEventListener("click", toggleTheme);
 form.addEventListener("submit", addTask);
 loadTasks();
