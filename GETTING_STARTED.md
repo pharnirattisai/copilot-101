@@ -15,12 +15,16 @@ You'll need these installed before we start:
 
 | Tool | Version | Check with |
 | ---- | ------- | ---------- |
-| **Python** | 3.11 or newer | `python3 --version` |
+| **Python** | 3.11 or newer (recommended) | `python3 --version` |
 | **Git** | any recent | `git --version` |
 | A terminal | — | macOS Terminal, iTerm, or the VS Code terminal |
 
 > Don't have Python 3.11+? Install it from [python.org](https://www.python.org/downloads/)
 > or, on macOS, with Homebrew: `brew install python@3.12`.
+>
+> **On a Mac, `python3` is often the system 3.9.** TaskFlow still runs there, so
+> you can follow along — but if you installed a newer Python, prefer it
+> explicitly (`python3.12 -m venv .venv`) so your versions match the session.
 
 ---
 
@@ -104,6 +108,12 @@ In a second terminal (with `.venv` activated):
 python -m taskflow.cli add "Write the demo script"
 python -m taskflow.cli list
 ```
+
+> **Expect `list` to print nothing — that's correct, not a bug.** TaskFlow stores
+> tasks in memory, and each command runs as its own process, so the second
+> command starts from an empty store. The web UI keeps its tasks because the
+> server stays running between requests. Making storage persistent is a great
+> thing to try with Copilot after the session.
 
 ---
 
