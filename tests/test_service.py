@@ -1,7 +1,9 @@
 """Tests for the task service."""
 
+import pytest
+
 from taskflow.models import Status, TaskCreate
-from taskflow.repository import InMemoryTaskRepository
+from taskflow.repository import InMemoryTaskRepository, TaskNotFoundError
 from taskflow.service import TaskService, calculate_completion_rate
 
 
@@ -57,6 +59,15 @@ def test_reopen_todo_task_remains_todo():
 
     # Assert
     assert reopened.status is Status.TODO
+
+
+def test_reopen_missing_task_raises():
+    # Arrange
+    service = make_service()
+
+    # Act / Assert
+    with pytest.raises(TaskNotFoundError):
+        service.reopen_task(999)
 
 
 def test_completion_rate_with_no_tasks_is_zero():
