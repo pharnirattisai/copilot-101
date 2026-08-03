@@ -34,6 +34,19 @@ def test_complete_task_marks_done():
     assert completed.status is Status.DONE
 
 
+def test_reopen_task_marks_todo():
+    # Arrange
+    service = make_service()
+    task = service.create_task(TaskCreate(title="A"))
+    service.complete_task(task.id)
+
+    # Act
+    reopened = service.reopen_task(task.id)
+
+    # Assert
+    assert reopened.status is Status.TODO
+
+
 def test_completion_rate_with_no_tasks_is_zero():
     # Arrange / Act
     rate = calculate_completion_rate([])

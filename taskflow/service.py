@@ -58,6 +58,17 @@ class TaskService:
         """
         return self._repository.update_status(task_id, Status.DONE)
 
+    def reopen_task(self, task_id: int) -> Task:
+        """Mark a task as todo.
+
+        Args:
+            task_id: The id of the task to reopen.
+
+        Returns:
+            The updated task.
+        """
+        return self._repository.update_status(task_id, Status.TODO)
+
     def delete_task(self, task_id: int) -> None:
         """Delete a task by id."""
         self._repository.delete(task_id)
