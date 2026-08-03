@@ -66,6 +66,9 @@ class TaskService:
 
         Returns:
             The updated task.
+
+        Raises:
+            TaskNotFoundError: If no task has the given id.
         """
         return self._repository.update_status(task_id, Status.TODO)
 
