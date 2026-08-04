@@ -1,4 +1,4 @@
-// TaskFlow web UI: talks to the JSON API with fetch and renders the task list.
+// OctoTask web UI: talks to the JSON API with fetch and renders the task list.
 
 const API_BASE = "/tasks";
 

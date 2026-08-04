@@ -1,6 +1,6 @@
-# Getting Started with TaskFlow
+# Getting Started with OctoTask
 
-Welcome! **TaskFlow** is the sample project for the *GitHub Copilot 101* session.
+Welcome! **OctoTask** is the sample project for the *GitHub Copilot 101* session.
 It's a small, intentionally simple task-manager service (FastAPI + a vanilla
 HTML/CSS/JS web UI) that we'll explore and extend live with GitHub Copilot.
 
@@ -22,7 +22,7 @@ You'll need these installed before we start:
 > Don't have Python 3.11+? Install it from [python.org](https://www.python.org/downloads/)
 > or, on macOS, with Homebrew: `brew install python@3.12`.
 >
-> **On a Mac, `python3` is often the system 3.9.** TaskFlow still runs there, so
+> **On a Mac, `python3` is often the system 3.9.** OctoTask still runs there, so
 > you can follow along — but if you installed a newer Python, prefer it
 > explicitly (`python3.12 -m venv .venv`) so your versions match the session.
 
@@ -109,7 +109,7 @@ python -m taskflow.cli add "Write the demo script"
 python -m taskflow.cli list
 ```
 
-> **Expect `list` to print nothing — that's correct, not a bug.** TaskFlow stores
+> **Expect `list` to print nothing — that's correct, not a bug.** OctoTask stores
 > tasks in memory, and each command runs as its own process, so the second
 > command starts from an empty store. The web UI keeps its tasks because the
 > server stays running between requests. Making storage persistent is a great

@@ -1,1 +1,1 @@
-"""Test suite for the TaskFlow demo application."""
+"""Test suite for the OctoTask demo application."""

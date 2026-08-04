@@ -1,13 +1,13 @@
-# TaskFlow
+# OctoTask
 
 A small task-manager service.
 
-TaskFlow is intentionally simple: it has clean, documented code to explore,
+OctoTask is intentionally simple: it has clean, documented code to explore,
 a few deliberate gaps to fill, and room to add a feature live. It is the
 sample project for the *GitHub Copilot 101* session.
 
 > **New here?** Follow [GETTING_STARTED.md](GETTING_STARTED.md) to clone, set up,
-> and run TaskFlow so you can code along. A prompt-writing reference is in
+> and run OctoTask so you can code along. A prompt-writing reference is in
 > [docs/PROMPT_CRAFTING_CHEATSHEET.md](docs/PROMPT_CRAFTING_CHEATSHEET.md).
 
 ## What's inside
@@ -56,7 +56,7 @@ uvicorn taskflow.api:app --reload
 
 ## The web UI
 
-With the server running, open <http://127.0.0.1:8000/> for the TaskFlow web UI: a
+With the server running, open <http://127.0.0.1:8000/> for the OctoTask web UI: a
 small single page (plain HTML, CSS, and vanilla JavaScript in `taskflow/static/`)
 that talks to the JSON API with `fetch`. Add tasks, mark them done, and delete
 them — all from the browser.

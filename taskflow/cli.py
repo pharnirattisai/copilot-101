@@ -1,4 +1,4 @@
-"""A small command-line interface for TaskFlow."""
+"""A small command-line interface for OctoTask."""
 
 from __future__ import annotations
 
@@ -15,12 +15,12 @@ def build_service() -> TaskService:
 
 
 def main(argv: list[str] | None = None) -> None:
-    """Run the TaskFlow command-line interface.
+    """Run the OctoTask command-line interface.
 
     Args:
         argv: Optional list of command-line arguments, mainly for testing.
     """
-    parser = argparse.ArgumentParser(description="TaskFlow task manager")
+    parser = argparse.ArgumentParser(description="OctoTask task manager")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     add_parser = subparsers.add_parser("add", help="Add a new task")

@@ -1,7 +1,7 @@
 # Prompt Crafting Cheat Sheet
 
 A one-page reference for writing prompts that get great results from GitHub
-Copilot. The examples all come from the **TaskFlow** demo, so they should feel
+Copilot. The examples all come from the **OctoTask** demo, so they should feel
 familiar after the session.
 
 > **The mental model:** Copilot is a brilliant, fast pair programmer who only
