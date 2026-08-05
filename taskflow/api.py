@@ -1,4 +1,4 @@
-"""HTTP API for TaskFlow built with FastAPI."""
+"""HTTP API for OctoTask built with FastAPI."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from taskflow.models import Priority, Task, TaskCreate
 from taskflow.repository import InMemoryTaskRepository, TaskNotFoundError
 from taskflow.service import TaskService
 
-app = FastAPI(title="TaskFlow API", version="0.1.0")
+app = FastAPI(title="OctoTask API", version="0.1.0")
 
 _STATIC_DIR = Path(__file__).resolve().parent / "static"
 
@@ -26,7 +26,7 @@ def get_service() -> TaskService:
 
 @app.get("/", include_in_schema=False)
 def index() -> FileResponse:
-    """Serve the TaskFlow web UI.
+    """Serve the OctoTask web UI.
 
     Returns:
         The static ``index.html`` page that drives the browser UI.

@@ -1,4 +1,4 @@
-"""Domain models for the TaskFlow task manager."""
+"""Domain models for the OctoTask task manager."""
 
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ class TaskCreate(BaseModel):
 
 
 class Task(BaseModel):
-    """A single unit of work tracked by TaskFlow."""
+    """A single unit of work tracked by OctoTask."""
 
     id: int
     title: str

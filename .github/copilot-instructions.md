@@ -1,4 +1,4 @@
-# GitHub Copilot Instructions — TaskFlow
+# GitHub Copilot Instructions — OctoTask
 
 These instructions tell GitHub Copilot how to write code in this repository.
 Copilot automatically reads this file and applies the guidance below to chat
@@ -6,7 +6,7 @@ answers, edits, and Agent-mode changes.
 
 ## Project context
 
-TaskFlow is a small task-manager service. The stack is:
+OctoTask is a small task-manager service. The stack is:
 
 - Python 3.11+
 - FastAPI for the HTTP API
