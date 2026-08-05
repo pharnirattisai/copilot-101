@@ -64,6 +64,15 @@ def complete_task(task_id: int) -> Task:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
 
 
+@app.post("/tasks/{task_id}/reopen", response_model=Task)
+def reopen_task(task_id: int) -> Task:
+    """Mark a task as todo."""
+    try:
+        return get_service().reopen_task(task_id)
+    except TaskNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
 @app.delete("/tasks/{task_id}", status_code=204)
 def delete_task(task_id: int) -> None:
     """Delete a task by id."""
