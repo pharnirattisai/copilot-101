@@ -35,8 +35,8 @@ Pydantic models.
 
 ## Getting started
 
-> **Requires Python 3.11+.** On this demo machine the default `python3` is 3.9,
-> so use the Homebrew `python3.12` explicitly when creating the environment.
+> **Requires Python 3.11+.** On macOS the default `python3` is often 3.9, so name a
+> 3.11+ interpreter explicitly (for example `python3.12`) when creating the environment.
 
 ```bash
 # 1. Create and activate a virtual environment (Python 3.11+)
