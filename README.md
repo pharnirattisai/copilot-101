@@ -4,7 +4,7 @@ A small task-manager service.
 
 OctoTask is intentionally simple: it has clean, documented code to explore,
 a few deliberate gaps to fill, and room to add a feature live. It is the
-sample project for the *GitHub Copilot 101* session.
+sample project for the *GitHub Copilot 100* session.
 
 > **New here?** Follow [GETTING_STARTED.md](GETTING_STARTED.md) to clone, set up,
 > and run OctoTask so you can code along. A prompt-writing reference is in

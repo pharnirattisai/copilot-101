@@ -1,6 +1,6 @@
 # Getting Started with OctoTask
 
-Welcome! **OctoTask** is the sample project for the *GitHub Copilot 101* session.
+Welcome! **OctoTask** is the sample project for the *GitHub Copilot 100* session.
 It's a small, intentionally simple task-manager service (FastAPI + a vanilla
 HTML/CSS/JS web UI) that we'll explore and extend live with GitHub Copilot.
 
